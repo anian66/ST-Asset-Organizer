@@ -1,0 +1,581 @@
+/* ==========================================================================
+   酒馆资源整理器 (ST Asset Organizer) - 主题自适应样式
+   ========================================================================== */
+
+.st-ao-settings-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+.st-ao-settings-desc {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.85;
+    line-height: 1.45;
+}
+
+.st-ao-settings-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.st-ao-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.92em;
+}
+
+.st-ao-settings-footer {
+    opacity: 0.75;
+    font-size: 0.85em;
+}
+
+/* 顶部快捷按钮 */
+#st-ao-topbar-btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    opacity: 0.85;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+#st-ao-topbar-btn:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* 遮罩与主弹窗 */
+.st-ao-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.st-ao-overlay.st-ao-hidden {
+    display: none !important;
+}
+
+.st-ao-modal {
+    width: min(1140px, 96vw);
+    height: min(840px, 90vh);
+    background: var(--SmartThemeBlurTintColor, #1e1f26);
+    color: var(--SmartThemeBodyColor, #e5e7eb);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.16));
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: var(--mainFontFamily, inherit);
+}
+
+/* 头部 */
+.st-ao-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.12));
+    background: rgba(0, 0, 0, 0.18);
+    gap: 12px;
+}
+
+.st-ao-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.st-ao-title-wrap h3 {
+    margin: 0;
+    font-size: 1.12em;
+    font-weight: 600;
+}
+
+.st-ao-badge {
+    font-size: 0.75em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--SmartThemeEmColor, #5b8def);
+    color: #fff;
+    opacity: 0.9;
+}
+
+.st-ao-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 标签页导航 */
+.st-ao-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px 0;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.12));
+    background: rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+.st-ao-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    background: transparent;
+    color: var(--SmartThemeBodyColor, #cbd5e1);
+    cursor: pointer;
+    font-size: 0.92em;
+    opacity: 0.75;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.st-ao-tab:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.st-ao-tab.active {
+    opacity: 1;
+    font-weight: 600;
+    background: var(--SmartThemeBlurTintColor, #1e1f26);
+    border-color: var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.16));
+    color: var(--SmartThemeEmColor, #7aa2f7);
+    margin-bottom: -1px;
+    padding-bottom: 9px;
+}
+
+.st-ao-tab-count {
+    font-size: 0.78em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 主体布局：左侧文件夹 + 右侧内容 */
+.st-ao-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.st-ao-sidebar {
+    width: 230px;
+    min-width: 190px;
+    border-right: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.12));
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.st-ao-sidebar-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.68;
+    margin-top: 4px;
+}
+
+.st-ao-folder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.st-ao-folder-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background 0.12s ease;
+}
+
+.st-ao-folder-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.st-ao-folder-item.active {
+    background: rgba(91, 141, 239, 0.22);
+    color: var(--SmartThemeEmColor, #7aa2f7);
+    font-weight: 600;
+}
+
+.st-ao-folder-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.st-ao-folder-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.st-ao-tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.st-ao-tag-chip {
+    font-size: 0.78em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.18));
+    cursor: pointer;
+    opacity: 0.8;
+    transition: all 0.12s ease;
+}
+
+.st-ao-tag-chip:hover {
+    opacity: 1;
+}
+
+.st-ao-tag-chip.active {
+    background: var(--SmartThemeEmColor, #5b8def);
+    border-color: transparent;
+    color: #fff;
+    opacity: 1;
+}
+
+/* 右侧主区 */
+.st-ao-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.st-ao-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.1));
+    flex-wrap: wrap;
+}
+
+.st-ao-search-box {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.st-ao-search-box i {
+    position: absolute;
+    left: 10px;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.st-ao-search-input {
+    width: 100%;
+    padding: 6px 10px 6px 32px !important;
+    border-radius: 6px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.18));
+    background: rgba(0, 0, 0, 0.22);
+    color: inherit;
+    font-size: 0.9em;
+}
+
+.st-ao-toolbar-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.st-ao-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px;
+}
+
+/* 卡片网格 */
+.st-ao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+}
+
+.st-ao-card {
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.14));
+    border-radius: 9px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.st-ao-card:hover {
+    border-color: var(--SmartThemeEmColor, rgba(122, 162, 247, 0.55));
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.st-ao-card.is-active {
+    border-color: rgba(74, 222, 128, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.2);
+}
+
+.st-ao-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.st-ao-card-title {
+    font-weight: 600;
+    font-size: 0.96em;
+    line-height: 1.35;
+    word-break: break-word;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.st-ao-star-btn {
+    background: none;
+    border: none;
+    padding: 2px;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.45;
+    font-size: 0.95em;
+}
+
+.st-ao-star-btn.starred {
+    color: #fbbf24;
+    opacity: 1;
+}
+
+.st-ao-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.78em;
+}
+
+.st-ao-pill {
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.09);
+    opacity: 0.9;
+}
+
+.st-ao-pill.status-on {
+    background: rgba(34, 197, 94, 0.22);
+    color: #86efac;
+}
+
+.st-ao-pill.status-off {
+    background: rgba(148, 163, 184, 0.18);
+    opacity: 0.7;
+}
+
+.st-ao-card-note {
+    font-size: 0.84em;
+    opacity: 0.78;
+    line-height: 1.4;
+    word-break: break-word;
+    white-space: pre-wrap;
+    max-height: 60px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.st-ao-card-code {
+    font-family: monospace;
+    font-size: 0.78em;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.85;
+}
+
+.st-ao-card-actions {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.st-ao-mini-btn {
+    padding: 4px 8px !important;
+    font-size: 0.8em !important;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.st-ao-icon-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: inherit;
+    padding: 3px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.st-ao-icon-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 空状态 */
+.st-ao-empty {
+    text-align: center;
+    padding: 48px 20px;
+    opacity: 0.65;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.st-ao-empty i {
+    font-size: 2.2em;
+    opacity: 0.5;
+}
+
+/* 二级编辑弹窗 */
+.st-ao-submodal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10010;
+    background: rgba(0, 0, 0, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.st-ao-submodal {
+    width: min(540px, 95vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--SmartThemeBlurTintColor, #22242d);
+    color: var(--SmartThemeBodyColor, #e5e7eb);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.2));
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.st-ao-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.st-ao-form-group label {
+    font-size: 0.86em;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.st-ao-input,
+.st-ao-select,
+.st-ao-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.18));
+    background: rgba(0, 0, 0, 0.25);
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.9em;
+}
+
+.st-ao-textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.st-ao-submodal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* 响应式适配手机端 */
+@media (max-width: 720px) {
+    .st-ao-modal {
+        width: 100vw;
+        height: 94vh;
+        border-radius: 8px;
+    }
+
+    .st-ao-body {
+        flex-direction: column;
+    }
+
+    .st-ao-sidebar {
+        width: 100%;
+        max-height: 150px;
+        border-right: none;
+        border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.12));
+    }
+
+    .st-ao-grid {
+        grid-template-columns: 1fr;
+    }
+}
